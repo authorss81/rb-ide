@@ -1,0 +1,451 @@
+module rb_lsp_test_hooks
+
+to rb_lsp_test_call(op, args)
+  import rb_lsp_internal as Core
+  // Explicit test-only harness namespace: keeps internal helpers out of
+  // the minimal public LSP API while still allowing adversarial tests.
+  // Direct calls to dangerous state entrypoints authenticate state/totals.
+  if not Core.rb_wrap_is_text(op) or not Core.rb_wrap_is_list(args) then
+    give nothing
+  end
+  try
+    if op is "rb_apply_content_change" then
+      if length of args is 2 then
+        give Core.rb_apply_content_change(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_as_array" then
+      if length of args is 1 then
+        give Core.rb_as_array(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_as_number" then
+      if length of args is 1 then
+        give Core.rb_as_number(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_as_object" then
+      if length of args is 1 then
+        give Core.rb_as_object(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_as_string" then
+      if length of args is 1 then
+        give Core.rb_as_string(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_ascii_lower" then
+      if length of args is 1 then
+        give Core.rb_ascii_lower(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_change_document_message" then
+      if length of args is 2 then
+        give Core.rb_change_document_message(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_close_document_message" then
+      if length of args is 2 then
+        give Core.rb_close_document_message(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_close_document_message_at" then
+      if length of args is 5 then
+        give Core.rb_close_document_message_at(args[0], args[1], args[2], args[3], args[4])
+      end
+      give nothing
+    end
+    if op is "rb_decode_frame_status" then
+      if length of args is 1 then
+        give Core.rb_decode_frame_status(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_decode_frames_bounded" then
+      if length of args is 2 then
+        give Core.rb_decode_frames_bounded(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_encode_frame" then
+      if length of args is 1 then
+        give Core.rb_encode_frame(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_field" then
+      if length of args is 2 then
+        give Core.rb_field(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_get_nonempty_string_checked" then
+      if length of args is 2 then
+        give Core.rb_get_nonempty_string_checked(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_get_string_checked" then
+      if length of args is 2 then
+        give Core.rb_get_string_checked(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_handle_message" then
+      if length of args is 2 then
+        give Core.rb_handle_message(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_handle_message_core" then
+      if length of args is 4 then
+        give Core.rb_handle_message_core(args[0], args[1], args[2], args[3])
+      end
+      give nothing
+    end
+    if op is "rb_handle_message_core_checked" then
+      if length of args is 4 then
+        give Core.rb_handle_message_core_checked(args[0], args[1], args[2], args[3])
+      end
+      give nothing
+    end
+    if op is "rb_header_name_lower" then
+      if length of args is 1 then
+        give Core.rb_header_name_lower(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_jarr" then
+      if length of args is 1 then
+        give Core.rb_jarr(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_jnull" then
+      if length of args is 0 then
+        give Core.rb_jnull()
+      end
+      give nothing
+    end
+    if op is "rb_jnum" then
+      if length of args is 1 then
+        give Core.rb_jnum(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_jnum_raw" then
+      if length of args is 2 then
+        give Core.rb_jnum_raw(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_jobj" then
+      if length of args is 1 then
+        give Core.rb_jobj(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_json_error" then
+      if length of args is 3 then
+        give Core.rb_json_error(args[0], args[1], args[2])
+      end
+      give nothing
+    end
+    if op is "rb_json_error_small" then
+      if length of args is 2 then
+        give Core.rb_json_error_small(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_json_number_lexeme_ok" then
+      if length of args is 1 then
+        give Core.rb_json_number_lexeme_ok(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_json_response" then
+      if length of args is 2 then
+        give Core.rb_json_response(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_json_response_checked" then
+      if length of args is 2 then
+        give Core.rb_json_response_checked(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_jstr" then
+      if length of args is 1 then
+        give Core.rb_jstr(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_line_start_index" then
+      if length of args is 2 then
+        give Core.rb_line_start_index(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_node_boundary_ok" then
+      if length of args is 1 then
+        give Core.rb_node_boundary_ok(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_num_exact_safe_integer" then
+      if length of args is 1 then
+        give Core.rb_num_exact_safe_integer(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_num_norm_text" then
+      if length of args is 1 then
+        give Core.rb_num_norm_text(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_num_value" then
+      if length of args is 1 then
+        give Core.rb_num_value(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_number_is_integer_node" then
+      if length of args is 1 then
+        give Core.rb_number_is_integer_node(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_open_document" then
+      if length of args is 2 then
+        give Core.rb_open_document(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_parse_content_length" then
+      if length of args is 1 then
+        give Core.rb_parse_content_length(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_parse_frame_at" then
+      if length of args is 2 then
+        give Core.rb_parse_frame_at(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_position_index" then
+      if length of args is 3 then
+        give Core.rb_position_index(args[0], args[1], args[2])
+      end
+      give nothing
+    end
+    if op is "rb_push" then
+      if length of args is 2 then
+        give Core.rb_push(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_serve_framed_bounded" then
+      if length of args is 4 then
+        give Core.rb_serve_framed_bounded(args[0], args[1], args[2], args[3])
+      end
+      give nothing
+    end
+    if op is "rb_serve_parsed" then
+      if length of args is 2 then
+        give Core.rb_serve_parsed(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_serve_parsed_info" then
+      if length of args is 3 then
+        give Core.rb_serve_parsed_info(args[0], args[1], args[2])
+      end
+      give nothing
+    end
+    if op is "rb_state_boundary_info" then
+      if length of args is 1 then
+        give Core.rb_state_boundary_info(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_state_boundary_ok" then
+      if length of args is 1 then
+        give Core.rb_state_boundary_ok(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_state_boundary_scan_v1" then
+      if length of args is 1 then
+        give Core.rb_state_boundary_scan_v1(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_state_cache_has_v1" then
+      if length of args is 3 then
+        give Core.rb_state_cache_has_v1(args[0], args[1], args[2])
+      end
+      give nothing
+    end
+    if op is "rb_state_cache_size_v1" then
+      if length of args is 0 then
+        give Core.rb_state_cache_size_v1()
+      end
+      give nothing
+    end
+    if op is "rb_state_digest_calls_v1" then
+      if length of args is 0 then
+        give Core.rb_state_digest_calls_v1()
+      end
+      give nothing
+    end
+    if op is "rb_state_uri_fast_canonical" then
+      if length of args is 1 then
+        give Core.rb_state_uri_fast_canonical(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_text_utf8_byte_len" then
+      if length of args is 1 then
+        give Core.rb_text_utf8_byte_len(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_unicode_casefold" then
+      if length of args is 1 then
+        give Core.rb_unicode_casefold(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_unicode_version_v1" then
+      if length of args is 0 then
+        give Core.rb_unicode_version_v1()
+      end
+      give nothing
+    end
+    if op is "rb_uri_canonical" then
+      if length of args is 1 then
+        give Core.rb_uri_canonical(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_uri_canonical_input" then
+      if length of args is 1 then
+        give Core.rb_uri_canonical_input(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_uri_casefold_lookup_v1" then
+      if length of args is 2 then
+        give Core.rb_uri_casefold_lookup_v1(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_uri_casefold_records_v1" then
+      if length of args is 0 then
+        give Core.rb_uri_casefold_records_v1()
+      end
+      give nothing
+    end
+    if op is "rb_uri_casefold_records_build_v1" then
+      if length of args is 1 then
+        give Core.rb_uri_casefold_records_build_v1(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_uri_cp" then
+      if length of args is 1 then
+        give Core.rb_uri_cp(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_uri_nfc_canonical" then
+      if length of args is 1 then
+        give Core.rb_uri_nfc_canonical(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_uri_raw_char_ok" then
+      if length of args is 3 then
+        give Core.rb_uri_raw_char_ok(args[0], args[1], args[2])
+      end
+      give nothing
+    end
+    if op is "rb_utf16_units" then
+      if length of args is 1 then
+        give Core.rb_utf16_units(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_utf8_valid_bytes" then
+      if length of args is 1 then
+        give Core.rb_utf8_valid_bytes(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_utf8_valid_text" then
+      if length of args is 1 then
+        give Core.rb_utf8_valid_text(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_validate_header_block" then
+      if length of args is 1 then
+        give Core.rb_validate_header_block(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_validated_docs_digest_v1" then
+      if length of args is 1 then
+        give Core.rb_validated_docs_digest_v1(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_wrap_contains" then
+      if length of args is 2 then
+        give Core.rb_wrap_contains(args[0], args[1])
+      end
+      give nothing
+    end
+    if op is "rb_wrap_is_list" then
+      if length of args is 1 then
+        give Core.rb_wrap_is_list(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_wrap_is_number" then
+      if length of args is 1 then
+        give Core.rb_wrap_is_number(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_wrap_is_record" then
+      if length of args is 1 then
+        give Core.rb_wrap_is_record(args[0])
+      end
+      give nothing
+    end
+    if op is "rb_wrap_to_number" then
+      if length of args is 1 then
+        give Core.rb_wrap_to_number(args[0])
+      end
+      give nothing
+    end
+  catch
+    give nothing
+  end
+  give nothing
+end
+
+export rb_lsp_test_call
+end

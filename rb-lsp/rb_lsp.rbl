@@ -1,0 +1,64 @@
+// rb-lsp — public LSP 3.17 daemon API facade.
+// Internal implementation and test hooks are isolated from the production
+// export surface; importers only see the documented LSP entrypoints.
+module rb_lsp
+
+to new_state()
+  import rb_lsp_internal as Core
+  give Core.new_state()
+end
+to json_parse(v_text)
+  import rb_lsp_internal as Core
+  give Core.json_parse(v_text)
+end
+to json_encode(v_value)
+  import rb_lsp_internal as Core
+  give Core.json_encode(v_value)
+end
+to encode_frame(v_payload)
+  import rb_lsp_internal as Core
+  give Core.encode_frame(v_payload)
+end
+to decode_frame(v_frame)
+  import rb_lsp_internal as Core
+  give Core.decode_frame(v_frame)
+end
+to decode_frames(v_raw)
+  import rb_lsp_internal as Core
+  give Core.decode_frames(v_raw)
+end
+to decode_frames_status(v_raw)
+  import rb_lsp_internal as Core
+  give Core.decode_frames_status(v_raw)
+end
+to decode_frame_status(v_frame)
+  import rb_lsp_internal as Core
+  give Core.decode_frame_status(v_frame)
+end
+to handle_message(v_state, v_message)
+  import rb_lsp_internal as Core
+  give Core.handle_message(v_state, v_message)
+end
+to handle_json(v_state, v_json_text)
+  import rb_lsp_internal as Core
+  give Core.handle_json(v_state, v_json_text)
+end
+to handle_frame(v_state, v_frame)
+  import rb_lsp_internal as Core
+  give Core.handle_frame(v_state, v_frame)
+end
+to handle_stream(v_state, v_raw)
+  import rb_lsp_internal as Core
+  give Core.handle_stream(v_state, v_raw)
+end
+to lookup_document(v_state, v_uri)
+  import rb_lsp_internal as Core
+  give Core.lookup_document(v_state, v_uri)
+end
+to decode_frames_bounded(v_raw, v_cap)
+  import rb_lsp_internal as Core
+  give Core.decode_frames_bounded(v_raw, v_cap)
+end
+
+export new_state, json_parse, json_encode, encode_frame, decode_frame, decode_frames, decode_frames_status, decode_frame_status, handle_message, handle_json, handle_frame, handle_stream, lookup_document, decode_frames_bounded
+end
